@@ -14,10 +14,15 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN yarn build
 
+# Pinned Doppler CLI, copied in rather than installed from a package repo
+FROM dopplerhq/cli:3.76.5 AS doppler
+
 # Stage 3: Production server
 FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
+# Lets the Render command become `doppler run -- node server.js`
+COPY --from=doppler /bin/doppler /usr/local/bin/doppler
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 

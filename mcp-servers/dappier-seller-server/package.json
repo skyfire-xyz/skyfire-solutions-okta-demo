@@ -15,6 +15,7 @@
   },
   "scripts": {
     "start": "NODE_PATH=./build node --enable-source-maps build/server.js",
+    "start:doppler": "NODE_PATH=./build doppler run -- node --enable-source-maps build/server.js",
     "build": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
