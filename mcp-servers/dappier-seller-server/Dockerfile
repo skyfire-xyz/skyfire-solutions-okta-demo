@@ -24,7 +24,9 @@ RUN apk add --no-cache tini
 # Render.com overrides entrypoint
 ENTRYPOINT ["/sbin/tini", "--"]
 
-# Lets the Render command become `yarn start:doppler`
+# Lets the Render command become
+# `doppler run -- env NODE_PATH=./build node --enable-source-maps build/server.js`:
+# node directly under doppler, with no yarn in between to swallow SIGTERM.
 COPY --from=doppler /bin/doppler /usr/local/bin/doppler
 
 EXPOSE 4000
